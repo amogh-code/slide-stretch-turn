@@ -1,0 +1,30 @@
+// The page: 25 lines of real maths. s = slide (blue), x = stretch (red), t = turn (green).
+// Rendered to HTML at build time by tools/build.mjs; the browser never loads a maths library.
+const s = t => `\\htmlClass{ms}{${t}}`, x = t => `\\htmlClass{mx}{${t}}`, t = v => `\\htmlClass{mt}{${v}}`;
+export default {
+  slide: `2 ${s('+ 3')} = 5`,
+  stretch: `2 ${x('\\times 3')} = 6`,
+  undo: `${x('3')}x ${s('+\\,2')} = 11`,
+  log: `\\log(${x('a\\,b')}) = \\log a ${s('+')} \\log b`,
+  i: `${t('i')}^{2} = -1`,
+  plane: `|a ${s('+')} b\\,${t('i')}|^{2} = a^{2} ${s('+')} b^{2}`,
+  forever: `z \\;\\mapsto\\; ${t('z^{2}')} ${s('+\\,c')}`,
+  circle: `(\\cos ${t('\\theta')},\\ \\sin ${t('\\theta')})`,
+  steep: `\\frac{df}{dx} = \\lim_{h\\to 0}\\frac{f(x ${s('+h')}) - f(x)}{h}`,
+  area: `${s('\\int_a^b')} \\frac{df}{dx}\\,dx = f(b)-f(a)`,
+  e: `e = \\lim_{n\\to\\infty}\\left(1 ${s('+')} \\tfrac{1}{n}\\right)^{${x('n')}}`,
+  euler: `e^{\\,${t('i\\pi')}} = -1`,
+  fourier: `\\hat f(\\omega) = ${s('\\int')} f(t)\\,${t('e^{-i\\omega t}')}\\,dt`,
+  future: `\\frac{dx}{dt} = ${x('a')}x - ${x('b')}xy`,
+  matrix: `\\det(AB) = ${x('\\det A')}\\;${x('\\det B')}`,
+  eigen: `Av = ${x('\\lambda')}\\,v`,
+  learn: `w \\leftarrow w ${s('-')} ${x('\\eta')}\\,\\nabla L`,
+  lock: `(m^{${x('e')}})^{${x('d')}} \\equiv m \\ (\\mathrm{mod}\\ ${t('n')})`,
+  infinity: `|\\mathbb{N}| < |\\mathbb{R}|`,
+  heat: `\\frac{\\partial u}{\\partial t} = ${x('\\tfrac{1}{2}')}\\frac{\\partial^2 u}{\\partial x^2}`,
+  curved: `${s('\\int')} K\\,dA = ${t('2\\pi')}\\,\\chi`,
+  quantum: `${t('i')}\\hbar\\,\\frac{\\partial \\psi}{\\partial t} = \\hat H\\,\\psi`,
+  primes: `${s('\\sum_{n}')} \\frac{1}{n^{s}} = ${x('\\prod_{p}')} \\frac{1}{1-p^{-s}}`,
+  symmetry: `a\\,b\\,a^{-1}\\,b^{-1} \\neq 1`,
+  quintic: `[A_5,\\,A_5] = A_5`,
+};

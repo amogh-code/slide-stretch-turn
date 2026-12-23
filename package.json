@@ -1,0 +1,19 @@
+{
+  "name": "slide-stretch-turn",
+  "version": "1.0.0",
+  "description": "Play your way from 2 + 3 to a proof that no formula solves every fifth-power equation",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Amogh Sai Krishnan",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs --stay",
+    "test": "node --test test/maths.test.mjs",
+    "test:browser": "node test/walk.mjs && node test/touch.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "katex": "^0.19.1"
+  }
+}

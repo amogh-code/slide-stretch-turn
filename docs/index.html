@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Slide, Stretch, Turn</title>
+<meta name="description" content="Play your way from 2 + 3 to a proof people hunted for almost 300 years, with three moves: slide, stretch and turn.">
+<meta name="author" content="Amogh Sai Krishnan">
+<meta property="og:title" content="Slide, Stretch, Turn">
+<meta property="og:description" content="Play your way from 2 + 3 to a proof people hunted for almost 300 years, in one afternoon.">
+<meta property="og:image" content="https://amogh-code.github.io/slide-stretch-turn/share.png">
+<meta property="og:url" content="https://amogh-code.github.io/slide-stretch-turn/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5E76B">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/routed-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="first">
+<canvas id="stage" tabindex="0" aria-label="The maths you can touch. Arrow keys nudge the white handle."></canvas>
+<div id="words"><h1 id="say" aria-live="polite" data-solid>Slide this ruler to 3.</h1><p id="said"></p></div>
+<button id="pageBtn" type="button" data-solid><span class="mini" aria-hidden="true"></span>The page</button>
+<div id="hole"></div>
+<div id="low">
+  <div id="tray"></div>
+  <div id="act"><button id="show" type="button">Show me</button><button id="next" type="button" data-solid>Next</button></div>
+</div>
+<div id="ruleWrap"><canvas id="rule" tabindex="0" role="slider" aria-label="Where you are, from first stop to last" aria-valuemin="1"></canvas></div>
+<section id="end" hidden aria-labelledby="endName"><div class="slab">
+  <div id="endTex" aria-hidden="true"></div>
+  <h2 id="endName"></h2>
+  <now-you-know id="know"><h3>Now you know:</h3><p></p><p></p><p></p></now-you-know>
+  <div class="row"><button id="stay" type="button">Keep playing</button><button id="go" type="button">Next stop</button></div>
+</div></section>
+<section id="page" hidden aria-labelledby="pageHead"><div class="sheet">
+  <h2 id="pageHead"></h2>
+  <p id="key"><b class="ms">Blue slides.</b> <b class="mx">Red stretches.</b> <b class="mt">Green turns.</b></p>
+  <div id="lines"></div>
+  <details><summary>Where the facts come from, and what this can’t do</summary><ul id="facts"></ul></details>
+  <div class="row strip"><button id="shut" type="button">Keep going</button></div>
+</div></section>
+<noscript>This page needs JavaScript to move.</noscript>
+<script src="app.js" defer></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>
