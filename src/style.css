@@ -55,7 +55,7 @@ button.on{background:#000;color:#fff}
 #end h3{font-weight:400;font-size:34px;margin:22px 0 10px}
 #know{font-size:24px;line-height:1.22}
 #know p{margin-top:.62em}
-details{margin-top:54px;font-size:18px;line-height:1.5;padding-bottom:40px}summary{cursor:pointer}details ul{padding:10px 0 0 20px;columns:2 420px;column-gap:40px}details li{margin-bottom:8px;break-inside:avoid}details a{color:inherit}
+#more{margin-top:44px;font-size:20px}#more a{color:inherit;display:inline-block;padding:14px 0;text-underline-offset:.18em}
 .row{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
 #page{position:fixed;inset:0;z-index:20;background:var(--paper);overflow:auto;-webkit-overflow-scrolling:touch}
 .sheet{min-height:100%;padding:44px 48px 96px;max-width:1340px;margin:auto;animation:sheet .8s var(--boing)}
@@ -76,11 +76,11 @@ details{margin-top:54px;font-size:18px;line-height:1.5;padding-bottom:40px}summa
 @media (max-width:760px){
 #words{padding:14px 18px 2px 18px}#say{font-size:clamp(23px,6.5vw,31px)}#said{font-size:18px;margin-top:6px}
 .first #words{padding:34px 18px 0}.first #say{font-size:clamp(60px,20vw,96px)}
-#pageBtn{right:12px;top:auto;bottom:calc(9px + env(safe-area-inset-bottom));font-size:17px;padding:5px 12px 6px;min-height:42px}
+#pageBtn{right:12px;top:auto;bottom:calc(6px + env(safe-area-inset-bottom));font-size:17px;padding:5px 14px 6px;min-height:48px}
 #low{padding:4px 14px 10px;flex-direction:column;align-items:stretch;gap:10px;min-height:0}
 #tray{gap:8px 12px}#act{justify-content:space-between}#act button{flex:1}
 .rg{width:100%;font-size:17px;gap:8px}.rg input{flex:1;width:0;min-width:0;height:44px}.rg output{min-width:2.8em;text-align:right}
-#ruleWrap{height:112px;padding:0 0 56px}
+#ruleWrap{height:118px;padding:0 0 62px}#act button{min-height:54px;font-size:21px}#tray button{min-height:50px}
 #end{top:auto;width:100%}.slab{margin:0;border-width:2.5px 0 0;border-radius:18px 18px 0 0;box-shadow:none;padding:22px 20px calc(74px + env(safe-area-inset-bottom));max-height:88dvh;animation-name:slabUp}
 @keyframes slabUp{from{transform:translateY(105%)}to{transform:none}}
 #end h3{font-size:28px;margin:12px 0 4px}#know{font-size:20px}.row{margin-top:16px}.row button{flex:1}#endTex{font-size:25px;padding:0 0 8px}
@@ -96,3 +96,12 @@ details{margin-top:54px;font-size:18px;line-height:1.5;padding-bottom:40px}summa
 .strip button{flex:none!important}
 #page{overflow-x:clip}
 @media (max-height:560px) and (min-width:761px){#tray{flex-wrap:nowrap;gap:12px}.rg input{width:clamp(110px,18vw,200px)}#hole{min-height:0}}
+
+button:disabled{opacity:.38;cursor:default;box-shadow:0 4px 0 rgba(0,0,0,.4)}button:disabled:active{transform:none}
+kbd{display:none;font:inherit;font-size:15px;border:1.5px solid;border-radius:5px;padding:0 7px 2px;margin-left:12px;opacity:.75}
+@media (hover:hover) and (pointer:fine){kbd{display:inline-block}button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 0 #000}button:not(:disabled):active{transform:translateY(4px) scale(.97);box-shadow:0 0 0 #000}#lines button:hover{transform:translateY(-2px);box-shadow:none}}
+#wait{display:none;position:fixed;inset:0;z-index:30;background:var(--paper);place-content:center;justify-items:center;gap:22px;font-size:24px;text-align:center;padding:24px}
+.wait #wait{display:grid;animation:late .3s .35s backwards}.wait>:not(#wait,script){visibility:hidden}
+#wait i{width:min(420px,70vw);height:44px;border:2.5px solid #000;border-radius:5px;background:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 10%) 0 0/100% 15px no-repeat,#fff;animation:laying 1.6s infinite alternate var(--boing)}
+@keyframes laying{from{transform:translateX(-24px)}to{transform:translateX(24px)}}@keyframes late{from{opacity:0}}
+#oops{position:fixed;inset:0;z-index:30;background:var(--paper);display:grid;place-content:center;justify-items:center;gap:22px;font-size:26px;text-align:center;padding:24px}

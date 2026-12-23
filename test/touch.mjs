@@ -7,7 +7,7 @@ await Promise.all([[1440, 900, false], [390, 844, true], [844, 390, true], [768,
   const cdp = await cx.newCDPSession(pg), P = (x, y) => ({ x, y }), put = (t, x, y) => touch ? cdp.send('Input.dispatchTouchEvent', { type: { down: 'touchStart', move: 'touchMove', up: 'touchEnd' }[t], touchPoints: t === 'up' ? [] : [P(x, y)] }) : t === 'move' ? pg.mouse.move(x, y) : t === 'down' ? pg.mouse.down() : pg.mouse.up();
   const drag = async (a, b, hold) => { if (!touch) await pg.mouse.move(...a); await put('down', ...a); for (let i = 1; i <= 14; i++) { await put('move', a[0] + (b[0] - a[0]) * i / 14, a[1] + (b[1] - a[1]) * i / 14); await pg.waitForTimeout(16); } if (hold) await pg.waitForTimeout(hold); await put('up', ...b); };
   const solved = async m => { try { await pg.waitForFunction(() => window.sst.solved, null, { timeout: 6000 }); } catch { assert.fail(`${tag}: ${m} did not finish. ${errs}`); } }, knob = i => pg.evaluate(i => window.sst.scene.live()[i].at(), i);
-  await pg.goto(web.url); await pg.waitForTimeout(700); assert.equal(await pg.textContent('#say'), 'Slide this ruler to 3.');
+  await pg.goto(web.url + 'play.html'); await pg.waitForTimeout(700); assert.equal(await pg.textContent('#say'), 'Slide this ruler to 3.');
   // the very first touch: find how far 3 is, and pull the ruler there
   const rule = () => pg.evaluate(() => { const s = window.sst.scene; return { x: s.F(0), u: s.u, y: s.y - s.H / 2, off: s.off.t }; }); let a = await rule(); await drag([a.x, a.y], [a.x + 6, a.y]); await pg.waitForTimeout(900); a = await rule();
   await drag([a.x + a.off * a.u, a.y], [a.x + 3 * a.u, a.y]); await solved('the first ruler');

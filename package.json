@@ -10,7 +10,7 @@
     "build": "node tools/build.mjs",
     "serve": "node tools/serve.mjs --stay",
     "test": "node --test test/maths.test.mjs",
-    "test:browser": "node test/walk.mjs && node test/touch.mjs"
+    "test:browser": "node test/start.mjs && node test/walk.mjs && node test/touch.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

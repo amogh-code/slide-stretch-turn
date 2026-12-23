@@ -7,7 +7,11 @@ const N = 1024, L = 100, dx = L / N, dt = .01;
 export class Wave {                                                // i ψ' = −½ψ'' + Vψ, by turning half a step in place and half in speed
   constructor(x0, s, k) { this.re = new Float64Array(N); this.im = new Float64Array(N); this.V = new Float64Array(N); let t = 0; for (let i = 0; i < N; i++) { const x = i * dx, a = Math.exp(-((x - x0) ** 2) / 4 / s / s); this.re[i] = a * Math.cos(k * x); this.im[i] = a * Math.sin(k * x); t += a * a * dx; } t = 1 / Math.sqrt(t); for (let i = 0; i < N; i++) { this.re[i] *= t; this.im[i] *= t; } this.x0 = x0; }
   turn(i, a) { const c = Math.cos(a), s = Math.sin(a), r = this.re[i]; this.re[i] = r * c - this.im[i] * s; this.im[i] = r * s + this.im[i] * c; }
-  step(n = 1) { for (let q = 0; q < n; q++) { for (let i = 0; i < N; i++) this.turn(i, -this.V[i] * dt / 2); fft(this.re, this.im); for (let i = 0; i < N; i++) { const k = (i < N / 2 ? i : i - N) * TAU / L; this.turn(i, -k * k / 2 * dt); } fft(this.re, this.im, true); for (let i = 0; i < N; i++) this.turn(i, -this.V[i] * dt / 2); } }
+  // Half a push from the wall, a glide, half a push. Two half pushes in a row are one whole push.
+  step(n = 1) {
+    if (n < 1) return; const half = spun(this.V, dt / 2), whole = spun(this.V, dt), { re, im } = this, all = (c, s) => { for (let i = 0; i < N; i++) { const a = re[i]; re[i] = a * c[i] - im[i] * s[i]; im[i] = a * s[i] + im[i] * c[i]; } };
+    all(...half); for (let q = 0; q < n; q++) { fft(re, im); all(...GLIDE); fft(re, im, true); all(...(q < n - 1 ? whole : half)); }
+  }
   kick(k) { for (let i = 0; i < N; i++) this.turn(i, k * (i * dx - this.x0)); }
   p(i) { return this.re[i] ** 2 + this.im[i] ** 2; }
   total(a = 0, b = L) { let t = 0; for (let i = Math.ceil(a / dx); i < b / dx; i++) t += this.p(i) * dx; return t; }
@@ -16,6 +20,9 @@ export class Wave {                                                // i ψ' = �
 export const MEASURED = { 3: 656.28, 4: 486.13, 5: 434.05, 6: 410.17 };                        // Balmer lines, nanometres in air (NIST)
 export const colour = n => 1e9 / (1.0967758e7 * (1 / 4 - 1 / n / n)) / 1.000277;
 const RGB = { 3: '#E0001B', 4: '#0098C8', 5: '#4B2BE0', 6: '#7A16C9' };
+
+const spun = (V, h) => [Float64Array.from(V, v => Math.cos(v * h)), Float64Array.from(V, v => -Math.sin(v * h))];
+const GLIDE = spun(Array.from({ length: N }, (_, i) => ((i < N / 2 ? i : i - N) * TAU / L) ** 2 / 2), dt);
 
 class Quant extends Scene {
   constructor(st) { super(st); this.mode = 'go'; this.w = new Wave(26, 3, 0); this.k = 0; this.wall = 4; this.q = 1.35; this.fits = new Set(); this.lit = new Set(); this.e = null; this.waves = []; this.got = []; this.pq = this.sp(1.35, 170, 14); }

@@ -14,14 +14,22 @@ export class Stage {
     const up = e => this.up(at(e));
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     cv.addEventListener('wheel', e => { if (this.scene?.wheel) { e.preventDefault(); this.scene.wheel(clamp(-e.deltaY / 300, -.6, .6), at(e)); this.touch(); } }, { passive: false });
-    cv.addEventListener('keydown', e => {
-      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
-      if (!d || !this.scene) return;
-      const ks = this.scene.live(), k = ks.includes(this.last) ? this.last : ks[0]; if (!k) return;
-      e.preventDefault(); const [x, y] = k.at(), n = e.shiftKey ? 24 : 6;
-      this.touch(); k.grab?.(); k.drag(x + d[0] * n, y + d[1] * n); this.last = k;
-    });
+    cv.addEventListener('keydown', e => this.key(e)); cv.addEventListener('keyup', e => { if (e.key === ' ') this.lift(); }); cv.addEventListener('blur', () => this.lift());
   }
+  // The keyboard. Handles: arrows nudge, space hops to the next. No handles: arrows move a blue hand, and holding space is a finger pressed down.
+  key(e) {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], s = this.scene, space = e.key === ' '; if (!s || (!d && !space)) return; e.preventDefault();
+    const ks = s.live(), i = Math.max(0, ks.indexOf(this.last)), k = ks[i];
+    if (k && space) { if (e.repeat) return; this.keys = true; this.last = ks[(i + (ks.includes(this.last) ? 1 : 0)) % ks.length]; this.last.size.u = 9; }
+    else if (k) { const [x, y] = k.at(), n = e.shiftKey ? 24 : 6; this.touch(); this.keys = true; k.grab?.(); k.drag(x + d[0] * n, y + d[1] * n); this.last = k; }
+    else if (d && s.nudge && s.nudge(d[0] - d[1]) !== false) this.touch();
+    else {
+      const b = this.box, h = this.hand ||= { x: b.x + b.w / 2, y: b.y + b.h / 2 }, n = e.shiftKey ? 40 : 14; h.seen = this.time;
+      if (space) { if (!e.repeat) { h.on = true; this.down(h); } return; }
+      h.x = clamp(h.x + d[0] * n, 4, this.w - 4); h.y = clamp(h.y + d[1] * n, 4, this.h - 4); if (h.on) this.move({ x: h.x, y: h.y });
+    }
+  }
+  lift() { const h = this.hand; if (h?.on) { h.on = false; this.up({ x: h.x, y: h.y }); } }
   touch() { if (this.auto) { this.auto.dead = true; this.auto = null; this.tweens = []; } this.touched++; this.onTouch(); }
   find(p) {
     let best = null, bd = 1e9;
@@ -29,7 +37,7 @@ export class Stage {
     return best;
   }
   down(p) {
-    if (!this.scene) return; this.p = p; this.touch();
+    if (!this.scene) return; this.keys = false; this.p = p; this.touch();
     const k = this.find(p);
     if (k) { this.held = this.last = k; const [x, y] = k.at(); this.off = [x - p.x, y - p.y]; k.size.to(1.32); k.grab?.(); }
     else this.free = this.scene.down?.(p) !== false;
@@ -46,7 +54,7 @@ export class Stage {
     this.free = false;
   }
   get busy() { return !!(this.held || this.free); }
-  use(scene) { this.scene = scene; this.held = null; this.tweens = []; this.auto = null; }
+  use(scene) { this.scene = scene; this.hand = null; this.held = null; this.tweens = []; this.auto = null; }
   tick(dt) {
     this.time += dt;
     for (const w of [...this.tweens]) { w.t += dt; w.f(clamp(w.t / w.s, 0, 1)); if (w.t >= w.s) { this.tweens.splice(this.tweens.indexOf(w), 1); w.done(); } }
@@ -63,12 +71,20 @@ export class Stage {
       const [x, y] = k.at(), r = k.r * k.size.v;
       if (calls || this.auto) { const q = (this.time * .75) % 1.6; if (q < 1) { g.globalAlpha = (1 - q) * .8; disc(g, x, y, r + 26 * q, null, k.color || INK, 3); g.globalAlpha = 1; } }
       g.fillStyle = 'rgba(0,0,0,.3)'; g.beginPath(); g.arc(x, y + 3 * k.size.v, r, 0, TAU); g.fill();
+      if (this.keys && k === this.last) disc(g, x, y, r + 8, null, '#0B3BDB', 4);
       disc(g, x, y, r, WHITE, INK, 2.6); disc(g, x, y, r * .42, k.color || INK);
       k.after?.(g, x, y, r);
     }
+    const h = this.hand; if (h && this.time - h.seen < 8) { disc(g, h.x, h.y, h.on ? 13 : 18, 'rgba(255,255,255,.7)', '#0B3BDB', 4); disc(g, h.x, h.y, 3, '#0B3BDB'); }
+  }
+  // Smooth beats sharp: if frames keep coming late or take too long to draw, use fewer pixels.
+  pace(ms, dt) {
+    this.slow = (this.slow || 0) * .95 + (ms > 10 || dt > .024 ? .05 : 0); if (this.slow < .28 || this.held || this.sure) return;
+    if (this.fine > 1) { this.fine = this.fine > 1.5 ? 1.5 : 1; this.slow = 0; this.cut = true; this.resize(this.w, this.h); }
+    else if (this.cut && this.slow > .93) { this.sure = true; this.fine = undefined; this.resize(this.w, this.h); }        // a phone saving power runs at 30 whatever we do, so give the pixels back
   }
   resize(w, h) {
-    this.w = w; this.h = h; this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.fine ??= Math.min(2, window.devicePixelRatio || 1); this.w = w; this.h = h; this.dpr = this.fine;
     this.cv.width = Math.round(w * this.dpr); this.cv.height = Math.round(h * this.dpr); this.scene?.resized?.();
   }
 }

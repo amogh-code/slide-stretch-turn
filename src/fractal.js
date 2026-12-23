@@ -26,10 +26,10 @@ export class Picture {
         const X = (x + .5 - v.cx) / v.s, Y = (v.cy - y - .5) / v.s, n = julia ? escape(julia[0], julia[1], X, Y, max) : escape(X, Y, 0, 0, max), c = shade(n);
         for (let j = y; j < Math.min(h, y + k); j++) for (let i = x, o = j * w; i < Math.min(w, x + k); i++) px[o + i] = c;
       }
-      this.y += k; if (this.y >= h) { this.y = 0; if (k === 1) this.done = true; else this.step = k / 2; this.g.putImageData(this.im, 0, 0); this.shown = this.v; this.fresh = false; }
+      this.y += k; if (this.y >= h) { this.y = 0; if (k === 1) this.done = true; else this.step = k / 2; this.g.putImageData(this.im, 0, 0); this.wet = 0; this.shown = this.v; this.fresh = false; }
       if (performance.now() - t0 > ms) break;
     }
-    if (!this.done && !this.fresh) this.g.putImageData(this.im, 0, 0);
+    if (!this.done && !this.fresh && (this.wet = (this.wet || 0) + 1) % 5 === 0) this.g.putImageData(this.im, 0, 0);
   }
   // draw the last finished picture, moved to sit under the current view
   draw(g, v) { const o = this.shown; if (!o) return; const k = v.s / o.s; g.imageSmoothingEnabled = k < 3; g.drawImage(this.cv, v.cx - o.cx * k, v.cy - o.cy * k, this.w * k, this.h * k); g.imageSmoothingEnabled = true; }

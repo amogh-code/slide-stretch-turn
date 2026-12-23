@@ -27,6 +27,7 @@ export class Rule extends Scene {
     else if (this.crushed) this.tug = 1;
     else { this.m = this.inv(p.x); if (Math.abs(this.m) < .35) this.m = this.k.t < 0 ? -1 : 1; if (Math.abs(this.k.v) < .02) this.m = 1; }
   }
+  nudge(d) { if (this.mode !== 'slide' || this.lock) return false; this.off.to(clamp(Math.round(this.off.t) + d, -9, 12)); }
   move(p) {
     if (this.mode === 'slide') this.off.to(clamp((p.x - this.g0) / this.u, -9, 12));
     else if (this.crushed) { this.pull = p; }

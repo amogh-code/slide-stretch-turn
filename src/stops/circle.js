@@ -34,9 +34,9 @@ class Circle extends Scene {
     }
   }
   two(g, b) {
-    const R = Math.min(b.w, b.h) * .4, x = b.x + b.w / 2, y = b.y + b.h / 2, r = this.ratio, n = 2400, near1 = this.sweet, turns = near1 ? near1[1] : 26, ph = near1 ? .5 : this.T * .22, pts = [];
+    const R = Math.min(b.w, b.h) * .4, x = b.x + b.w / 2, y = b.y + b.h / 2, r = this.ratio, n = this.sweet ? 700 : 800, near1 = this.sweet, turns = near1 ? near1[1] : 16, ph = near1 ? .5 : this.T * .22, pts = [];
     for (let i = 0; i <= n; i++) { const t = i / n * TAU * turns; pts.push([x + R * 1.5 * Math.min(1, b.w / b.h) * Math.sin(t), y - R * Math.sin(r * t + ph)]); }
-    line(g, pts, near1 ? TURN : INK, near1 ? 6 : 1.4); const t = this.spin * 1.3; disc(g, x + R * 1.5 * Math.min(1, b.w / b.h) * Math.sin(t), y - R * Math.sin(r * t + ph), 13, WHITE, INK, 2.6);
+    if (near1) line(g, pts, TURN, 6); else { g.strokeStyle = INK; g.lineWidth = 1.4; g.lineJoin = 'bevel'; g.lineCap = 'butt'; for (let i = 0; i < n; i += 40) { g.beginPath(); g.moveTo(...pts[i]); for (let k = i + 1; k <= i + 40; k++) g.lineTo(...pts[k]); g.stroke(); } } const t = this.spin * 1.3; disc(g, x + R * 1.5 * Math.min(1, b.w / b.h) * Math.sin(t), y - R * Math.sin(r * t + ph), 13, WHITE, INK, 2.6);
   }
   get sweet() { return SWEET.find(([p, q]) => near(this.ratio, p / q, .004)); }
 }

@@ -7,7 +7,7 @@ export const GROUPS = [
   ['p4', 's', P4], ['p4m', 's', [...P4, mx, my, [0, 1, 1, 0, 0, 0], [0, -1, -1, 0, 0, 0]]], ['p4g', 's', [...P4, [-1, 0, 0, 1, h, h], [1, 0, 0, -1, h, h], [0, 1, 1, 0, h, h], [0, -1, -1, 0, h, h]]],
   ['p3', 'h', P3], ['p3m1', 'h', [...P3, ...M1]], ['p31m', 'h', [...P3, ...M2]], ['p6', 'h', [...P3, ...neg(P3)]], ['p6m', 'h', [...P3, ...neg(P3), ...M1, ...M2]],
 ];
-export const CELL = { o: [1, 0, .34, .92], r: [1.18, 0, 0, .86], s: [1, 0, 0, 1], h: [1.08, 0, -.54, 1.08 * Math.sqrt(3) / 2] };      // two edges of the cell
+export const CELL = { o: [1, 0, 1 / 3, .92], r: [1.18, 0, 0, .86], s: [1, 0, 0, 1], h: [1.08, 0, -.54, 1.08 * Math.sqrt(3) / 2] };      // two edges of the cell
 export const compose = (p, q) => [p[0] * q[0] + p[1] * q[2], p[0] * q[1] + p[1] * q[3], p[2] * q[0] + p[3] * q[2], p[2] * q[1] + p[3] * q[3], p[0] * q[4] + p[1] * q[5] + p[4], p[2] * q[4] + p[3] * q[5] + p[5]];
 // Shuffles of n things: p[i] is where the thing in place i goes.
 export const after = (p, q) => p.map(i => q[i]);

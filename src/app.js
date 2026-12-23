@@ -44,7 +44,7 @@ st.onTray = list => {
     } else if (it.btn) {
       const b = document.createElement('button'); b.type = 'button'; it.el = b;
       b.addEventListener('click', () => { st.touch(); it.fn(); });
-      box.append(b); live.push(() => { const t = typeof it.btn === 'function' ? it.btn() : it.btn; if (b.textContent !== t) b.textContent = t; if (it.on) { b.classList.toggle('on', !!it.on()); b.setAttribute('aria-pressed', !!it.on()); } });
+      box.append(b); live.push(() => { const t = typeof it.btn === 'function' ? it.btn() : it.btn; if (b.textContent !== t) b.textContent = t; if (it.on) { b.classList.toggle('on', !!it.on()); b.setAttribute('aria-pressed', !!it.on()); } if (it.off) { const o = !!it.off(); if (b.disabled !== o) b.disabled = o; } });
     } else if (it.input) {
       const i = document.createElement('input'); i.className = 'tx'; i.value = it.get(); i.maxLength = it.max || 60; i.setAttribute('aria-label', it.input); i.autocomplete = 'off'; i.spellcheck = false;
       i.addEventListener('input', () => { st.touch(); it.set(i.value); }); box.append(i); it.el = i;
@@ -66,13 +66,13 @@ function start(i, k = 0, intro) {
   enter(k, intro); history.replaceState(null, '', '#' + stop().id); keep(); document.title = at ? stop().name + ' | Slide, Stretch, Turn' : 'Slide, Stretch, Turn';
 }
 function enter(k, intro) {
-  st.auto?.hush(); $('show').classList.remove('on'); step = clamp(k, 0, stop().steps.length - 1); solved = false; held = 0; stepT = 0; st.stepTouched = false; st.touchedAt = st.touched; $('next').hidden = true;
+  st.auto?.hush(); showing(false); step = clamp(k, 0, stop().steps.length - 1); solved = false; held = 0; stepT = 0; st.stepTouched = false; st.touchedAt = st.touched; $('next').hidden = true;
   scene.tray([]); scene.step = step; cur().enter?.(scene);
   if (!intro) say(cur().say); $('said').textContent = ''; $('show').hidden = false; layout();
 }
 function win() {
   solved = true; wonAt = st.touched; say(cur().won, true); $('next').hidden = false; navigator.vibrate?.(14);
-  $('next').textContent = step < stop().steps.length - 1 ? 'Next' : 'Finish'; $('show').hidden = true;
+  $('nextT').textContent = step < stop().steps.length - 1 ? 'Next' : 'Finish'; $('show').hidden = true;
 }
 function next() {
   if (!solved) return;
@@ -83,20 +83,27 @@ function finish() {
   $('endTex').innerHTML = html[s.id]; $('endName').textContent = s.reads; $('know').querySelectorAll('p').forEach((p, i) => { p.textContent = s.know[i]; });
   $('go').textContent = at < stops.length - 1 ? 'Next: ' + stops[at + 1].name : 'Read the page'; $('end').hidden = false; $('go').focus({ preventScroll: true });
 }
-const LIMITS = ['It gives you the ideas, not speed at sums. That takes practice this page doesn’t do.', 'About three hours is a guess. It hasn’t been timed with real people yet.'];
 const chapters = new Set(['slide', 'i', 'euler', 'lock', 'quintic']);
 $('go').onclick = () => { const s = stop(); if (chapters.has(s.id)) return openPage(true); start(at + 1); };
 $('stay').onclick = () => { $('end').hidden = true; };
 $('next').onclick = next;
+const showing = on => { $('show').classList.toggle('on', on); $('showT').textContent = on ? 'Stop' : 'Show me'; };
 $('show').onclick = async () => {
-  st.touch(); const a = st.auto = new Auto(st); $('show').classList.add('on');
-  try { await cur().show(scene, a); } finally { $('show').classList.remove('on'); if (st.auto === a) st.auto = null; }
+  if (st.auto) { st.touch(); showing(false); return; }
+  st.touch(); const a = st.auto = new Auto(st), over = setInterval(() => { if (a.dead) { clearInterval(over); if (!st.auto) showing(false); } }, 120); showing(true);
+  try { await cur().show(scene, a); } finally { clearInterval(over); if (st.auto === a || !st.auto) { showing(false); st.auto = null; } }
 };
 addEventListener('keydown', e => {
   if (e.target.matches?.('input.tx')) return;
   if (e.key === 'Escape') { if (!$('page').hidden) $('shut').click(); else $('end').hidden = true; }
+  if (!$('end').hidden || !$('page').hidden || e.metaKey || e.ctrlKey || e.altKey) { /* the sheets have their own buttons */ }
+  else if (e.target === body && (e.key === ' ' || e.key.startsWith('Arrow'))) st.key(e);      // the keys work before you click anything
+  else if (e.key === 's' && !solved && !first) $('show').click();
+  else if (e.key === 'p' && !first) openPage(false);
   if (e.key === 'Enter' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') { if ($('end').hidden && $('page').hidden) next(); }
 });
+
+addEventListener('keyup', e => { if (e.key === ' ') st.lift(); });
 
 // ---------- the page
 const count = () => stops.filter(s => mem.lit[s.id]).length;
@@ -115,7 +122,6 @@ function openPage(go) {
 $('pageBtn').onclick = () => openPage(false);
 $('shut').onclick = () => { $('page').hidden = true; if (onward) start(at < stops.length - 1 ? at + 1 : 0); };
 
-$('facts').replaceChildren(...[...stops.filter(s => s.from).map(s => [s.name + ': ' + s.from[0], s.from[1]]), ...LIMITS.map(t => [t])].map(([t, u]) => { const l = document.createElement('li'); if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t; l.append(a); } else l.textContent = t; return l; }));
 $('say').addEventListener('amogh:hit', () => { const h = $('say'); h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop'); });
 
 // ---------- the journey ruler
@@ -155,19 +161,23 @@ function tick(dt) {
   }
 }
 let last = 0, manual = false;
+function oops(e) { console.error(e); st.auto?.hush(); $('oops').hidden = false; $('again').focus({ preventScroll: true }); }
+$('again').onclick = () => { $('oops').hidden = true; start(at, 0); };
 function frame(now) {
   requestAnimationFrame(frame); if (manual) return;
-  const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; tick(dt); st.draw(); if (!first) drawRule();
+  const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; if (!$('page').hidden || !$('oops').hidden) return;      // nothing to see behind a full sheet
+  const t0 = performance.now(); try { tick(dt); st.draw(); if (!first) drawRule(); } catch (e) { oops(e); return; } st.pace(performance.now() - t0, dt);
 }
 addEventListener('resize', size);
 new ResizeObserver(layout).observe($('hole'));
 addEventListener('hashchange', () => { const i = stops.findIndex(s => '#' + s.id === location.hash); if (i >= 0 && i !== at) start(i); });
 document.fonts?.ready.then(() => { layout(); });
 
-size(); pagelook();
-const want = stops.findIndex(s => '#' + s.id === location.hash);
+body.classList.remove('wait'); size(); pagelook();
+const pick = location.hash === '#pick', want = stops.findIndex(s => '#' + s.id === location.hash);
 if (want < 0 && !mem.at && !count()) { first = true; start(0, 0, true); }
 else { body.classList.remove('first'); start(want >= 0 ? want : mem.at || 0); requestAnimationFrame(size); }
+if (pick) { body.classList.remove('first'); if (first) start(0); openPage(false); }
 requestAnimationFrame(frame);
 
 // Used by the tests to drive the page with its own clock.

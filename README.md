@@ -6,7 +6,7 @@ Play your way from 2 + 3 to a proof mathematicians hunted for almost 300 years, 
 
 ![The page of formulas, every line lit](src/shots/page.png)
 
-All of maths here grows from three moves: slide (adding), stretch (multiplying) and turn (the number i). There are 25 stops and 105 things to do. Nothing is locked, scored or timed, and **Show me** plays any move for you.
+The maths here grows from three moves: slide (adding), stretch (multiplying) and turn (the number i). There are 25 stops and 105 things to do. Nothing is locked, scored or timed, and **Show me** plays any move for you.
 
 | Stops | What you do |
 | --- | --- |
@@ -25,6 +25,7 @@ npm run build      # writes docs/
 npm run serve
 npm test           # the maths, against known values
 npm run test:browser   # needs Playwright and Chrome
+node test/fps.mjs phone # counts frames in every scene
 ```
 
 ## What the tests check
@@ -35,17 +36,25 @@ npm run test:browser   # needs Playwright and Chrome
 - Tunnelling against the textbook formula, within 2 points
 - All 17 wallpaper groups close up, and shuffles of five never die out (120, 60, 60, 60)
 - Roots nested one to four deep come home while three of the five answers don't
+- A failed load and a broken scene both offer a way back, and no button is ever a dead end
+- The start page shows everything at once on five screen sizes, with every button big enough for a thumb
 - Every step can be finished, on 1440×900 and 390×844, with and without reduced motion, and real mouse drags and touches work on four screen sizes
+
+## What nobody has tested
+
+Whether it teaches. It hasn't been tried with a class, compared with a textbook, or timed. It also hasn't been run on a real phone, in Safari or Firefox, or with a screen reader. The site says so on its [How it works](https://amogh-code.github.io/slide-stretch-turn/how.html) page.
 
 ## Files
 
 | Folder | What's there |
 | --- | --- |
+| `src/start/` | The start page and How it works. They never load the journey |
+| `src/play.html`, `src/app.js` | The journey |
 | `src/stops/` | One file per stop, or per pair of stops |
 | `src/stage.js` | The canvas, springs, white handles and the Show me hand |
 | `src/page.js` | The 25 formulas |
 | `src/roots.js`, `src/zeta.js`, `src/groups.js`, `src/rsa.js` | The maths engines |
-| `test/` | Maths, full walkthrough, real pointers |
+| `test/` | Maths, start page and failures, full walkthrough, real pointers, frame counts |
 
 ## Credits
 

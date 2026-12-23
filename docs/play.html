@@ -16,14 +16,16 @@
 <link rel="preload" href="fonts/routed-gothic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 </head>
-<body class="first">
-<canvas id="stage" tabindex="0" aria-label="The maths you can touch. Arrow keys nudge the white handle."></canvas>
+<body class="first wait">
+<div id="wait" role="status"><i></i><p>Laying out the ruler…</p></div>
+<section id="oops" hidden role="alert"><p>This one slipped. Your finished stops are safe.</p><button id="again" type="button">Set it up again</button></section>
+<canvas id="stage" tabindex="0" aria-label="The maths you can touch. Arrow keys nudge the white handle and space picks the next one. With no handle, arrow keys move a hand and holding space presses."></canvas>
 <div id="words"><h1 id="say" aria-live="polite" data-solid>Slide this ruler to 3.</h1><p id="said"></p></div>
 <button id="pageBtn" type="button" data-solid><span class="mini" aria-hidden="true"></span>The page</button>
 <div id="hole"></div>
 <div id="low">
   <div id="tray"></div>
-  <div id="act"><button id="show" type="button">Show me</button><button id="next" type="button" data-solid>Next</button></div>
+  <div id="act"><button id="show" type="button"><span id="showT">Show me</span><kbd>S</kbd></button><button id="next" type="button" data-solid><span id="nextT">Next</span><kbd>Enter</kbd></button></div>
 </div>
 <div id="ruleWrap"><canvas id="rule" tabindex="0" role="slider" aria-label="Where you are, from first stop to last" aria-valuemin="1"></canvas></div>
 <section id="end" hidden aria-labelledby="endName"><div class="slab">
@@ -36,11 +38,14 @@
   <h2 id="pageHead"></h2>
   <p id="key"><b class="ms">Blue slides.</b> <b class="mx">Red stretches.</b> <b class="mt">Green turns.</b></p>
   <div id="lines"></div>
-  <details><summary>Where the facts come from, and what this can’t do</summary><ul id="facts"></ul></details>
+  <p id="more"><a href="how.html">How it works, sources and limits</a></p>
   <div class="row strip"><button id="shut" type="button">Keep going</button></div>
 </div></section>
 <noscript>This page needs JavaScript to move.</noscript>
-<script src="app.js" defer></script>
+<script>
+function broke(){document.getElementById('wait').innerHTML='<p>The ruler didn’t arrive. Check your connection.</p><button type="button" onclick="location.reload()">Try again</button>';document.body.classList.add('broke')}
+</script>
+<script src="app.js" defer onerror="broke()"></script>
 <script src="https://amogh-code.github.io/signature.js" defer></script>
 </body>
 </html>

@@ -7,52 +7,126 @@
     "All of it grows from three moves: slide (adding), stretch (multiplying) and turn (the number i)."
   ],
   "pictures": [
-    { "src": "shots/page.png", "say": "The page you can read by the end" },
-    { "src": "shots/zoom.png", "say": "Two moves, repeated for ever" },
-    { "src": "shots/light.png", "say": "Light turned back by a black hole" },
-    { "src": "shots/patterns.png", "say": "Your doodle in all 17 patterns" },
-    { "src": "shots/primes.png", "say": "Pure waves that find the primes" },
-    { "src": "shots/proof.png", "say": "The formula goes home, the answers don’t" }
+    {
+      "src": "shots/page.png",
+      "say": "The page you can read by the end"
+    },
+    {
+      "src": "shots/zoom.png",
+      "say": "Two moves, repeated for ever"
+    },
+    {
+      "src": "shots/light.png",
+      "say": "Light turned back by a black hole"
+    },
+    {
+      "src": "shots/patterns.png",
+      "say": "Your doodle in all 17 patterns"
+    },
+    {
+      "src": "shots/primes.png",
+      "say": "Pure waves that find the primes"
+    },
+    {
+      "src": "shots/proof.png",
+      "say": "The formula goes home, the answers don’t"
+    }
   ],
   "use": [
-    "Slide the ruler to 3.",
+    "On the start page, drag the red line across a picture to see where each move leads.",
+    "Press Start and slide the ruler to 3.",
     "Do what the one big line says. Stuck or curious? Press Show me and it plays the move for you.",
     "Finish a stop and a line of real maths lights up on the page.",
-    "Drag the ruler at the bottom to jump to any of the 25 stops. Nothing is locked."
+    "Drag the ruler at the bottom to jump to any of the 25 stops. Nothing is locked.",
+    "On a laptop you can play it all from the keyboard: arrows move, space presses, S shows, Enter goes on."
   ],
   "built": [
     "Each stop is a small simulation, not a video: a wave equation for the electron, light paths round a black hole, real RSA locking your own message, a neural network that trains in the browser on 1,500 handwritten digits.",
     "The last stop is Arnold’s proof done with numbers. It walks five roots round each other through nested loops, follows roots inside roots up to four deep, and checks they all come home while three of the five answers don’t.",
     "Everything that moves is on a spring, and one engine handles mouse, finger, keyboard and the Show me hand.",
+    "Heavy scenes are cut into small bites so motion stays smooth. A photo is rebuilt a few rows a frame, and your doodle is drawn on one tile that the wall repeats. If a phone still falls behind, it draws fewer pixels.",
     "The maths is tested against known values: 78,498 primes below a million, hydrogen’s measured colours, exact light bending, and all 17 wallpaper groups."
   ],
   "stack": [
-    { "name": "JavaScript", "why": "every simulation, with no libraries in the page" },
-    { "name": "Canvas 2D", "why": "draws every stop" },
-    { "name": "Web Audio", "why": "lets you hear a turn as a note" },
-    { "name": "KaTeX", "why": "typesets the 25 formulas once, when the site is built" },
-    { "name": "esbuild", "why": "packs the site into one small file" },
-    { "name": "Playwright", "why": "plays all 105 steps on laptop and phone sizes" }
+    {
+      "name": "JavaScript",
+      "why": "every simulation, with no libraries in the page"
+    },
+    {
+      "name": "Canvas 2D",
+      "why": "draws every stop"
+    },
+    {
+      "name": "Web Audio",
+      "why": "lets you hear a turn as a note"
+    },
+    {
+      "name": "KaTeX",
+      "why": "typesets the 25 formulas once, when the site is built"
+    },
+    {
+      "name": "esbuild",
+      "why": "packs the site into one small file"
+    },
+    {
+      "name": "Playwright",
+      "why": "plays all 105 steps on laptop and phone sizes, counts frames, and breaks things on purpose"
+    }
   ],
   "research": [
-    { "text": "Students who read how famous scientists struggled did better, and the weakest gained most. So each stop ends with someone who got stuck, was mocked or was wrong.", "source": "American Psychological Association, on Lin-Siegler and others, 2016", "url": "https://www.apa.org/news/press/releases/2016/02/famous-scientists-struggle" },
-    { "text": "A good simulation guides through what it lets you do, not through instructions. So each step is one line and one thing to move.", "source": "Podolefsky, Moore and Perkins, Implicit scaffolding in interactive simulations, 2013", "url": "https://arxiv.org/abs/1306.6544" },
-    { "text": "A proof about the fifth-power equation that needs no university algebra. It is the last stop.", "source": "Goldmakher, Arnold’s elementary proof of the insolvability of the quintic", "url": "https://web.williams.edu/Mathematics/lg5/394/ArnoldQuintic.pdf" },
-    { "text": "Arnold gave this proof to Moscow school pupils in 1963 and 1964, which is why the journey dares to end there.", "source": "Alekseev, Abel’s Theorem in Problems and Solutions", "url": "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/abel.pdf" },
-    { "text": "Bolt’s time at every 10 metres in Berlin, used to feel speed as steepness.", "source": "Berlin 2009 biomechanics report, Track and Field News", "url": "https://trackandfieldnews.com/wp-content/uploads/2019/08/Bolt-Berlin-WRs.pdf" },
-    { "text": "Twenty years of hare and lynx counts from Canada, which you tune a rule to fit.", "source": "Carpenter, Predator-prey population dynamics, Stan case studies", "url": "https://mc-stan.org/learn-stan/case-studies/lotka-volterra-predator-prey.html" },
-    { "text": "The 1,797 handwritten digits you teach the network with.", "source": "Alpaydin and Kaynak, Optical Recognition of Handwritten Digits, 1998", "url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits" },
-    { "text": "Hydrogen’s measured colours, which the electron stop has to match.", "source": "NIST, Persistent lines of neutral hydrogen", "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm" }
+    {
+      "text": "Students who read how famous scientists struggled did better, and the weakest gained most. So each stop ends with someone who got stuck, was mocked or was wrong.",
+      "source": "American Psychological Association, on Lin-Siegler and others, 2016",
+      "url": "https://www.apa.org/news/press/releases/2016/02/famous-scientists-struggle"
+    },
+    {
+      "text": "A good simulation guides through what it lets you do, not through instructions. So each step is one line and one thing to move.",
+      "source": "Podolefsky, Moore and Perkins, Implicit scaffolding in interactive simulations, 2013",
+      "url": "https://arxiv.org/abs/1306.6544"
+    },
+    {
+      "text": "A proof about the fifth-power equation that needs no university algebra. It is the last stop.",
+      "source": "Goldmakher, Arnold’s elementary proof of the insolvability of the quintic",
+      "url": "https://web.williams.edu/Mathematics/lg5/394/ArnoldQuintic.pdf"
+    },
+    {
+      "text": "Arnold gave this proof to Moscow school pupils in 1963 and 1964, which is why the journey dares to end there.",
+      "source": "Alekseev, Abel’s Theorem in Problems and Solutions",
+      "url": "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/abel.pdf"
+    },
+    {
+      "text": "Bolt’s time at every 10 metres in Berlin, used to feel speed as steepness.",
+      "source": "Berlin 2009 biomechanics report, Track and Field News",
+      "url": "https://trackandfieldnews.com/wp-content/uploads/2019/08/Bolt-Berlin-WRs.pdf"
+    },
+    {
+      "text": "Twenty years of hare and lynx counts from Canada, which you tune a rule to fit.",
+      "source": "Carpenter, Predator-prey population dynamics, Stan case studies",
+      "url": "https://mc-stan.org/learn-stan/case-studies/lotka-volterra-predator-prey.html"
+    },
+    {
+      "text": "The 1,797 handwritten digits you teach the network with.",
+      "source": "Alpaydin and Kaynak, Optical Recognition of Handwritten Digits, 1998",
+      "url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"
+    },
+    {
+      "text": "Hydrogen’s measured colours, which the electron stop has to match.",
+      "source": "NIST, Persistent lines of neutral hydrogen",
+      "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm"
+    }
   ],
   "limits": [
+    "Nobody has tested whether it teaches. There has been no class, no comparison and no before and after.",
     "It gives you the ideas, not speed at sums. That takes practice this doesn’t do.",
-    "The one-afternoon length is a guess. It hasn’t been timed with real people yet.",
+    "“About 3 hours” is a guess. It hasn’t been timed with real people yet.",
     "The lock uses small keys to stay quick. Don’t use it for real secrets.",
-    "The last stop shows nested roots up to four deep and tells you the pattern goes on for ever. The full argument is in the linked proof."
+    "The last stop shows nested roots up to four deep and tells you the pattern goes on for ever. The full argument is in the linked proof.",
+    "It has been played in desktop Chrome at laptop and phone sizes. It hasn’t been tried on a real phone, in Safari or Firefox, or with a screen reader."
   ],
   "know": [
     "Adding is a slide, multiplying is a stretch, and i is a quarter turn.",
     "Waves added together can land exactly on the prime numbers.",
     "No single formula of roots can solve every x⁵ equation, and you can see why with five dots."
-  ]
+  ],
+  "play": "play.html"
 }

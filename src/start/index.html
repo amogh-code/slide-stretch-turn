@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Slide, Stretch, Turn</title>
+<script>if(location.hash.length>1||location.search)location.replace('play.html'+location.search+location.hash)</script>
+<meta name="description" content="Learn maths by moving it. Start at 2 + 3 and end at a proof people hunted for almost 300 years.">
+<meta name="author" content="Amogh Sai Krishnan">
+<meta property="og:title" content="Slide, Stretch, Turn">
+<meta property="og:description" content="Learn maths by moving it. Start at 2 + 3, end at a proof people hunted for almost 300 years.">
+<meta property="og:image" content="https://amogh-code.github.io/slide-stretch-turn/share.png">
+<meta property="og:url" content="https://amogh-code.github.io/slide-stretch-turn/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5E76B">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/routed-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="start.css">
+<link rel="prefetch" href="app.js"><link rel="prefetch" href="app.css">
+</head>
+<body>
+<main>
+<section class="open">
+  <p class="line">Learn maths by moving it. Start at 2&nbsp;+&nbsp;3, and by tonight you’re bending light.</p>
+  <a class="how" href="how.html">How it works</a>
+  <h1 class="rail">
+    <span class="move" data-w="slide"><span class="word ms">Slide</span>
+      <canvas tabindex="0" role="slider" aria-label="Slide: drag the red line from 2 + 3 to secret codes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+      <small>from 2 + 3 to secret codes</small></span>
+    <span class="move" data-w="stretch"><span class="word mx">Stretch</span>
+      <canvas tabindex="0" role="slider" aria-label="Stretch: drag the red line from 2 × 3 to black holes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+      <small>from 2 × 3 to black holes</small></span>
+    <span class="move" data-w="turn"><span class="word mt">Turn</span>
+      <canvas tabindex="0" role="slider" aria-label="Turn: drag the red line from a quarter turn to a drawing made of circles" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+      <small>from a quarter turn to an elephant</small></span>
+  </h1>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="take"><b>Our take</b><p>School starts with the symbols. We think you should move the thing first, and meet its symbol after.</p></div>
+  <div class="get"><b>You leave able to read</b><p class="tex">{{few}}</p></div>
+  <div class="go"><a class="start" id="start" href="play.html">Start<kbd>Enter</kbd></a><a class="skip" id="skip" href="play.html#pick">or pick any stop</a><p class="fact">About 3 hours, in bits. It keeps your place.</p></div>
+</section>
+
+<section class="fold">
+  <h2 id="ask">Fold a sheet of paper 42 times. How tall is it?</h2>
+  <div class="picks" id="picks"><button type="button">A house</button><button type="button">Everest</button><button type="button">Past the Moon</button></div>
+  <canvas id="tower" role="img" aria-label="A paper stack doubling in height with each fold"></canvas>
+  <p class="why" id="why" aria-live="polite"></p>
+</section>
+
+<section class="leave">
+  <h2>This is real maths. You’ll be able to read every line.</h2>
+  <div class="lines" id="lines">{{lines}}</div>
+</section>
+
+<section class="know">
+  <h2>Good to know</h2>
+  <div class="three">
+    <p><b>Nothing to fail</b>No scores, no clock, no red crosses. Stuck? “Show me” does it for you.</p>
+    <p><b>Real maths</b>The engines underneath are checked against known numbers. <a href="how.html#checked">See the checks</a></p>
+    <p><b>Not a course</b>You get the ideas, not speed at sums. Nobody has tested how well it teaches. <a href="how.html#limits">The limits</a></p>
+  </div>
+  <a class="start" href="play.html">Start with 2&nbsp;+&nbsp;3</a>
+</section>
+</main>
+<script src="start.js" defer></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

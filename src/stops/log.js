@@ -6,9 +6,9 @@ import { INK, PAPER, PALE, WHITE, SLIDE, STRETCH, SOFT, line, fill, disc, text, 
 export const SHEET = 1e-4;                       // a sheet of paper, 0.1 mm
 export const folded = n => SHEET * 2 ** n;       // metres
 export const metres = h => h < .01 ? fmt(h * 1000, 1) + ' mm' : h < 1 ? fmt(h * 100, 0) + ' cm' : h < 1000 ? fmt(h, h < 10 ? 1 : 0) + ' m' : big(h / 1000) + ' km';
-const THINGS = [['ant', .003], ['cat', .25], ['you', 1.7], ['Qutb Minar', 73], ['Burj Khalifa', 828], ['Everest', 8849], ['space station', 408e3], ['Moon', 384400e3]];
+export const THINGS = [['ant', .003], ['cat', .25], ['you', 1.7], ['Qutb Minar', 73], ['Burj Khalifa', 828], ['Everest', 8849], ['space station', 408e3], ['Moon', 384400e3]];
 
-function icon(g, name, x, y, h) {
+export function icon(g, name, x, y, h) {
   if (h < 1) return; const w = 2.4;
   const P = a => a.map(([u, v]) => [x + u * h, y - v * h]);
   if (name === 'ant') { disc(g, x - h * .8, y - h * .5, h * .35, INK); disc(g, x, y - h * .5, h * .28, INK); disc(g, x + h * .8, y - h * .5, h * .42, INK); for (const u of [-.4, 0, .4]) line(g, P([[u, .5], [u * 1.8, 0]]), INK, Math.min(w, h * .1)); }
@@ -81,7 +81,7 @@ export default {
   from: ['slide rules on Apollo', 'https://en.wikipedia.org/wiki/Slide_rule'],
   make: st => new Fold(st),
   steps: [
-    { say: 'Fold this sheet until it reaches the Moon.', enter: s => s.tray([{ btn: 'Fold', fn: () => s.fold() }]), said: s => { const h = folded(s.n), t = THINGS.filter(t => t[1] <= h).pop(); return t ? `Taller than: ${t[0]}.` : ''; }, goal: s => s.n >= 42, show: async (s, a) => { while (s.n < 42) { s.fold(); await a.wait(s.n < 8 ? .35 : .16); } }, won: '42 folds. Doubling outruns everything.' },
+    { say: 'Fold this sheet until it reaches the Moon.', enter: s => s.tray([{ btn: 'Fold', off: () => s.n >= 43, fn: () => s.fold() }]), said: s => { const h = folded(s.n), t = THINGS.filter(t => t[1] <= h).pop(); return t ? `Taller than: ${t[0]}.` : ''; }, goal: s => s.n >= 42, show: async (s, a) => { while (s.n < 42) { s.fold(); await a.wait(s.n < 8 ? .35 : .16); } }, won: '42 folds. Doubling outruns everything.' },
     { say: 'Now climb by folds. Drag to Everest.', enter: s => { s.mode = 'ladder'; }, goal: s => Math.abs(s.lad.t - Math.log2(8849 / SHEET)) < .45, show: (s, a) => a.to(s.lad, Math.log2(8849 / SHEET), 2.4), won: 'Each step is × 2. This is a log ruler.' },
     { say: 'Two log rulers. Slide the white 1 to 2, then look at 3.', enter: s => { s.mode = 'rule'; s.off.set(0); s.hair.set(L(3)); }, goal: s => near(s.off.t, L(2), .002) && near(s.hair.t, L(3), .002), show: async (s, a) => { await a.to(s.off, L(2), 1.4); await a.to(s.hair, L(3), .5); }, won: 'You slid it, and it multiplied.' },
     { say: 'Use it. What’s 4 × 2.5?', said: s => near(10 ** s.off.t, 4, .02) ? 'Now the red line, on 2.5.' : '', goal: s => near(s.off.t + s.hair.t, 1, .003) && (near(s.off.t, L(4), .003) || near(s.off.t, L(2.5), .003)), show: async (s, a) => { await a.to(s.off, L(4), 1.3); await a.to(s.hair, L(2.5), 1.3); }, won: '10. Stretches became slides.' },
