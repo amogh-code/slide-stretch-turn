@@ -47,7 +47,7 @@ class Future extends Scene {
     }
     if (this.mode === 'chaos') {
       const s = Math.min(b.w / 46, b.h * .72 / 48), P = p => [b.x + b.w / 2 + p[0] * s, b.y + b.h * .74 - p[1] * s]; if (this.tr) { line(g, this.tr[0].slice(-900).map(P), SLIDE, 2.6); line(g, this.tr[1].slice(-900).map(P), STRETCH, 2.6); for (const [j, c] of [[0, SLIDE], [1, STRETCH]]) disc(g, ...P([this.L[j][0], this.L[j][2]]), 12, c, INK, 2.6); }
-      const rows = [...(this.log || [])].slice(-4); rows.forEach(([k, t], i) => { const y = b.y + b.h * .8 + i * (sm ? 25 : 30), w = (b.w - (sm ? 210 : 330)) * t / 40; text(g, '0.' + '0'.repeat(Math.round(k) - 1) + '1 apart', b.x, y, { size: sm ? 17 : 22, align: 'left' }); g.fillStyle = TURN; g.fillRect(b.x + (sm ? 120 : 180), y - 9, w, 18); text(g, fmt(t, 0) + ' s', b.x + (sm ? 128 : 190) + w, y, { size: sm ? 17 : 22, align: 'left' }); });
+      const rows = [...(this.log || [])].slice(-4); rows.forEach(([k, t], i) => { const y = b.y + b.h * .8 + i * (sm ? 25 : 30), w = (b.w - (sm ? 232 : 330)) * t / 40; text(g, '0.' + '0'.repeat(Math.round(k) - 1) + '1 apart', b.x, y, { size: sm ? 17 : 22, align: 'left' }); g.fillStyle = TURN; g.fillRect(b.x + (sm ? 142 : 180), y - 9, w, 18); text(g, fmt(t, 0) + ' s', b.x + (sm ? 150 : 190) + w, y, { size: sm ? 17 : 22, align: 'left' }); });
     }
   }
 }
