@@ -63,7 +63,7 @@ function start(i, k = 0, intro) {
   if (!intro && first) { first = false; body.classList.remove('first'); requestAnimationFrame(size); }
   at = clamp(i, 0, stops.length - 1); $('end').hidden = true; $('page').hidden = true;
   scene?.leave?.(); scene = stop().make(st); st.use(scene); spot.to(at); mem.at = at;
-  enter(k, intro); history.replaceState(null, '', '#' + stop().id); keep(); document.title = stop().name + ', Slide, Stretch, Turn';
+  enter(k, intro); history.replaceState(null, '', '#' + stop().id); keep(); document.title = at ? stop().name + ' | Slide, Stretch, Turn' : 'Slide, Stretch, Turn';
 }
 function enter(k, intro) {
   st.auto?.hush(); $('show').classList.remove('on'); step = clamp(k, 0, stop().steps.length - 1); solved = false; held = 0; stepT = 0; st.stepTouched = false; st.touchedAt = st.touched; $('next').hidden = true;
