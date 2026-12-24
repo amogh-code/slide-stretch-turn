@@ -152,3 +152,4 @@ main>section{padding:44px 18px}main>.puzzle,main>.frame{padding-top:24px;min-hei
 
 @media (pointer:coarse){.bar .play{margin:5px 0 9px auto}}
 @media (max-width:760px){.parts figure i{margin:-15px -15px -15px 10px;scale:.85}}
+@media (min-width:1181px){.creed{padding-top:clamp(20px,5svh,64px);padding-bottom:110px;min-height:calc(100svh - 64px)}.creed h1{margin-bottom:clamp(14px,4svh,44px)}.ways{gap:clamp(12px,2.4svh,26px)}.way li{height:min(14vw,clamp(90px,17svh,190px))}.way .tex{font-size:min(4.6vw,8svh)}}
