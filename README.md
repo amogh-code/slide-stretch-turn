@@ -2,7 +2,7 @@
 
 Play your way from 2 + 3 to a proof mathematicians hunted for almost 300 years, in one afternoon.
 
-**Open it: https://amogh-code.github.io/slide-stretch-turn/**
+**Open it: https://amogh-code.github.io/slide-stretch-turn/** · [Product](https://amogh-code.github.io/slide-stretch-turn/product.html) · [About](https://amogh-code.github.io/slide-stretch-turn/about.html) · [How it's made](https://amogh-code.github.io/slide-stretch-turn/made.html)
 
 ![The page of formulas, every line lit](src/shots/page.png)
 
@@ -37,24 +37,25 @@ node test/fps.mjs phone # counts frames in every scene
 - All 17 wallpaper groups close up, and shuffles of five never die out (120, 60, 60, 60)
 - Roots nested one to four deep come home while three of the five answers don't
 - A failed load and a broken scene both offer a way back, and no button is ever a dead end
-- The start page shows everything at once on five screen sizes, with every button big enough for a thumb
+- Home, Product, About and How it's made work by mouse, finger and keyboard on six screen sizes. Start is always in sight, nothing runs off the side, and every button is big enough for a thumb
 - Every step can be finished, on 1440×900 and 390×844, with and without reduced motion, and real mouse drags and touches work on four screen sizes
 
 ## What nobody has tested
 
-Whether it teaches. It hasn't been tried with a class, compared with a textbook, or timed. It also hasn't been run on a real phone, in Safari or Firefox, or with a screen reader. The site says so on its [How it works](https://amogh-code.github.io/slide-stretch-turn/how.html) page.
+Whether it teaches. It hasn't been tried with a class, compared with a textbook, or timed. It also hasn't been run on a real phone, in Safari or Firefox, or with a screen reader. The site says so on its [About](https://amogh-code.github.io/slide-stretch-turn/about.html#limits) page.
 
 ## Files
 
 | Folder | What's there |
 | --- | --- |
-| `src/start/` | The start page and How it works. They never load the journey |
+| `src/site/` | Home, Product, About and How it's made. One script each |
+| `tools/pictures.mjs` | Takes the real screenshots those pages use |
 | `src/play.html`, `src/app.js` | The journey |
 | `src/stops/` | One file per stop, or per pair of stops |
 | `src/stage.js` | The canvas, springs, white handles and the Show me hand |
 | `src/page.js` | The 25 formulas |
 | `src/roots.js`, `src/zeta.js`, `src/groups.js`, `src/rsa.js` | The maths engines |
-| `test/` | Maths, start page and failures, full walkthrough, real pointers, frame counts |
+| `test/` | Maths, the four pages, failures, full walkthrough, real pointers, frame counts |
 
 ## Credits
 

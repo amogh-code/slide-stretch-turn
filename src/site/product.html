@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{head:Product|What you do in Slide, Stretch, Turn and what you leave with, in real screenshots.}}
+</head>
+<body class="product">
+{{bar}}
+<main>
+<section class="puzzle">
+  <div><h1>What does this even say?</h1>
+  <p class="tex huge" id="euler">{{tex:euler}}</p>
+  <p class="big" id="tell" aria-live="polite">Turn the arrow until it points at −1.</p></div>
+  <canvas id="dial" tabindex="0" role="slider" aria-label="An arrow you can turn. Arrow keys turn it." aria-valuemin="0" aria-valuemax="360" aria-valuenow="25"></canvas>
+</section>
+
+<section class="does">
+  <h2>You play one small thing at a time</h2>
+  <div class="film" id="film">
+    <figure class="on"><picture><source media="(max-width:760px)" srcset="shots/do1-p.webp"><img src="shots/do1.webp" width="960" height="600" alt="Real screenshot: a white ruler being slid along a number line"></picture><figcaption><b>Move it</b>One line tells you what to try.</figcaption></figure>
+    <figure><picture><source media="(max-width:760px)" srcset="shots/do2-p.webp"><img src="shots/do2.webp" width="960" height="600" alt="Real screenshot: a stretch that went too far, and a line saying what it did"></picture><figcaption><b>Miss it</b>It tells you what you did make.</figcaption></figure>
+    <figure><picture><source media="(max-width:760px)" srcset="shots/do3-p.webp"><img src="shots/do3.webp" width="960" height="600" alt="Real screenshot: a finished stop with its formula in colour"></picture><figcaption><b>Get it</b>A line of real maths lights up.</figcaption></figure>
+  </div>
+</section>
+
+<section class="stops">
+  <h2>25 stops. Open any of them.</h2>
+  <div class="track" id="track" tabindex="0" role="region" aria-label="All 25 stops, side by side">{{stops}}</div>
+  <div class="turn"><button type="button" id="back" aria-label="Earlier stops">Back</button><button type="button" id="on" aria-label="Later stops">More</button></div>
+</section>
+
+<section class="leave">
+  <h2>What you leave with: a page you can read</h2>
+  <div class="lines" id="lines">{{lines}}</div>
+  <a class="start" href="play.html">Start with 2&nbsp;+&nbsp;3<kbd>Enter</kbd></a>
+</section>
+</main>
+{{thumb}}
+<script src="product.js" defer></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

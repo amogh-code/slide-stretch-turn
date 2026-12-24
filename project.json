@@ -1,6 +1,9 @@
 {
   "title": "Slide, Stretch, Turn",
   "words": "Playable maths",
+  "line": "Learn maths by moving it, from 2 + 3 to a proof people hunted for almost 300 years.",
+  "section": "maths",
+  "wow": 3,
   "what": [
     "Go from 2 + 3 to a proof mathematicians hunted for almost 300 years, in one afternoon, by moving things.",
     "It is for anyone who was once made to feel bad at maths. There are no scores, timers or red crosses, and every odd move gets a true answer about what you did make.",
@@ -33,7 +36,7 @@
     }
   ],
   "use": [
-    "On the start page, drag the red line across a picture to see where each move leads.",
+    "On the first page, drag the red line across a picture to see where each move leads.",
     "Press Start and slide the ruler to 3.",
     "Do what the one big line says. Stuck or curious? Press Show me and it plays the move for you.",
     "Finish a stop and a line of real maths lights up on the page.",
@@ -42,6 +45,7 @@
   ],
   "built": [
     "Each stop is a small simulation, not a video: a wave equation for the electron, light paths round a black hole, real RSA locking your own message, a neural network that trains in the browser on 1,500 handwritten digits.",
+    "The How it’s made page isn’t a description. It times its own drawing as you bend the light, and walks the last proof live.",
     "The last stop is Arnold’s proof done with numbers. It walks five roots round each other through nested loops, follows roots inside roots up to four deep, and checks they all come home while three of the five answers don’t.",
     "Everything that moves is on a spring, and one engine handles mouse, finger, keyboard and the Show me hand.",
     "Heavy scenes are cut into small bites so motion stays smooth. A photo is rebuilt a few rows a frame, and your doodle is drawn on one tile that the wall repeats. If a phone still falls behind, it draws fewer pixels.",

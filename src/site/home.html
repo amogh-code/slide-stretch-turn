@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Slide, Stretch, Turn</title>
+<script>if(location.hash.length>1||location.search)location.replace('play.html'+location.search+location.hash)</script>
+<meta name="description" content="Learn maths by moving it. Start at 2 + 3 and end at a proof people hunted for almost 300 years.">
+<meta name="author" content="Amogh Sai Krishnan">
+<meta property="og:title" content="Slide, Stretch, Turn">
+<meta property="og:description" content="Learn maths by moving it. Start at 2 + 3, end at a proof people hunted for almost 300 years.">
+<meta property="og:image" content="https://amogh-code.github.io/slide-stretch-turn/share.png">
+<meta property="og:url" content="https://amogh-code.github.io/slide-stretch-turn/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5E76B">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/routed-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="prefetch" href="app.js"><link rel="prefetch" href="app.css">
+</head>
+<body class="home">
+{{bar}}
+<main>
+<section class="open">
+  <p class="line">Learn maths by moving it. Start at 2&nbsp;+&nbsp;3, and by tonight you’re bending light.</p>
+  <h1 class="rail">
+    <span class="move" data-w="slide"><span class="word ms">Slide</span>
+      <canvas tabindex="0" role="slider" aria-label="Slide: drag the red line from 2 + 3 to secret codes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+      <small>from 2 + 3 to secret codes</small></span>
+    <span class="move" data-w="stretch"><span class="word mx">Stretch</span>
+      <canvas tabindex="0" role="slider" aria-label="Stretch: drag the red line from 2 × 3 to black holes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+      <small>from 2 × 3 to black holes</small></span>
+    <span class="move" data-w="turn"><span class="word mt">Turn</span>
+      <canvas tabindex="0" role="slider" aria-label="Turn: drag the red line from a quarter turn to a drawing made of circles" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+      <small>from a quarter turn to an elephant</small></span>
+  </h1>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="go"><a class="start" id="start" href="play.html">Start<kbd>Enter</kbd></a><a class="skip" id="skip" href="play.html#pick">or pick any stop</a><ul class="facts"><li>About 3 hours, in bits</li><li>Phone or laptop</li><li>Free, no account</li></ul></div>
+</section>
+
+<section class="fold">
+  <h2 id="ask">Fold a sheet of paper 42 times. How tall is it?</h2>
+  <div class="picks" id="picks"><button type="button">A house</button><button type="button">Everest</button><button type="button">Past the Moon</button></div>
+  <canvas id="tower" role="img" aria-label="A paper stack doubling in height with each fold"></canvas>
+  <p class="why" id="why" aria-live="polite"></p>
+</section>
+
+<section class="doors">
+  <a href="product.html"><img src="shots/stop-learn.webp" width="720" height="450" alt="Real screenshot: teaching a small network to tell blue dots from red" loading="lazy"><b>What you do</b></a>
+  <a href="about.html"><span class="tex big">{{quote:i}}</span><b>Why it exists</b></a>
+  <a href="made.html"><img src="shots/stop-quintic.webp" width="720" height="450" alt="Real screenshot: five dots walked round each other" loading="lazy"><b>How it’s made</b></a>
+</section>
+</main>
+<script src="home.js" defer></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

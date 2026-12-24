@@ -11,7 +11,7 @@ export const THINGS = [['ant', .003], ['cat', .25], ['you', 1.7], ['Qutb Minar',
 export function icon(g, name, x, y, h) {
   if (h < 1) return; const w = 2.4;
   const P = a => a.map(([u, v]) => [x + u * h, y - v * h]);
-  if (name === 'ant') { disc(g, x - h * .8, y - h * .5, h * .35, INK); disc(g, x, y - h * .5, h * .28, INK); disc(g, x + h * .8, y - h * .5, h * .42, INK); for (const u of [-.4, 0, .4]) line(g, P([[u, .5], [u * 1.8, 0]]), INK, Math.min(w, h * .1)); }
+  if (name === 'ant') { const k = Math.max(1, h * .07), egg = (u, v, a, c) => { g.fillStyle = INK; g.beginPath(); g.ellipse(x + u * h, y - v * h, a * h, c * h, 0, 0, 7); g.fill(); }; egg(-.62, .55, .44, .27); egg(.02, .5, .24, .17); egg(.5, .62, .24, .21); for (const [u, m, f] of [[-.12, -.3, -.55], [.02, .02, -.06], [.14, .36, .5]]) line(g, P([[u, .45], [(u + m) / 2 + (f > 0 ? .1 : -.1), .62], [f, .03]]), INK, k); line(g, P([[.6, .78], [.72, 1], [.95, .94]]), INK, k * .8); }
   if (name === 'cat') { fill(g, P([[-.5, .15], [-.5, .65], [.35, .6], [.4, 1], [.52, .84], [.72, .84], [.82, 1], [.84, .5], [.5, .4], [.5, 0], [.36, 0], [.34, .3], [-.3, .3], [-.36, 0], [-.5, 0]]), INK); line(g, P([[-.48, .6], [-.8, .7], [-.84, 1]]), INK, Math.max(1, h * .08)); }
   if (name === 'you') { disc(g, x, y - h * .9, h * .1, INK); line(g, P([[0, .78], [0, .42]]), INK, h * .13); line(g, P([[-.09, .02], [0, .42], [.09, .02]]), INK, h * .075); line(g, P([[-.22, .5], [0, .74], [.24, .9]]), INK, h * .06); }
   if (name === 'Qutb Minar') { fill(g, P([[-.1, 0], [-.045, 1], [.045, 1], [.1, 0]]), INK); for (const v of [.34, .56, .74, .9]) line(g, P([[-.115 + v * .055, v], [.115 - v * .055, v]]), INK, h * .025); }

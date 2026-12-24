@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{head:How it’s made|The engine, the method, the data, the checks and the trade-offs behind Slide, Stretch, Turn.}}
+</head>
+<body class="made">
+{{bar}}
+<main>
+<section class="frame">
+  <div><h1>25 toys,<br>one small engine</h1>
+  <p class="big">Sixty times a second: your finger moves, a spring follows, the maths runs, the picture is redrawn.</p></div>
+  <canvas id="frame" tabindex="0" role="slider" aria-label="Aim a ray of light at a black hole. Arrow keys move it." aria-valuemin="2" aria-valuemax="7" aria-valuenow="3"></canvas>
+  <div class="spent"><p id="spent" aria-live="off">Measuring your device…</p><div class="ms" aria-hidden="true"><i id="spentBar"></i></div><small><span>0</span><span>one frame, 16.7 ms</span></small></div>
+</section>
+
+<section>
+  <h2>What reaches your device</h2>
+  <div class="loads" role="img" aria-label="The start page needs {{homekb}} kilobytes of script. The whole journey is one file of {{appkb}} kilobytes.">
+    <p><b style="--w:{{homepc}}%"></b><span>{{homekb}} KB to see the start page</span></p>
+    <p><b style="--w:100%"></b><span>{{appkb}} KB for all 25 stops</span></p>
+  </div>
+  <ul class="plain"><li>Plain JavaScript and canvas</li><li>No maths library</li><li>No AI service</li><li>No account, no server</li><li>What you type stays with you</li></ul>
+</section>
+
+<section>
+  <h2>Every stop is the same four parts</h2>
+  <div class="parts">
+    <figure><img src="shots/do1.webp" width="960" height="600" alt="Real screenshot of one step" loading="lazy"><i style="--x:50%;--y:7%">1</i><i style="--x:49%;--y:56%">2</i><i style="--x:85%;--y:79%">3</i><i style="--x:34%;--y:15%">4</i></figure>
+    <ol><li><b>A line</b>Says what to try</li><li><b>A world</b>Real maths you can push</li><li><b>A hand</b>“Show me” plays the move</li><li><b>An honest reply</b>Says what you made</li></ol>
+  </div>
+</section>
+
+<section class="proof">
+  <h2>The hard part: a proof you can watch</h2>
+  <canvas id="proof" role="img" aria-label="Five dots walk round each other while the roots in the formula trace loops. The roots come home. Three of the dots do not."></canvas>
+  <p class="big" id="proofSay">Five answers walk round each other. Green shows the formula’s roots.</p>
+</section>
+
+<section id="checked">
+  <h2>Checked against known numbers</h2>
+  <div class="checks">
+    <div class="check"><p>Primes below a million</p><div class="duo"><span><small>This site</small>78,498</span><span><small>Known</small>78,498</span></div></div>
+    <div class="check"><p>Light aimed 3 radii from a black hole’s centre</p><div class="duo"><span><small>This site</small>98.51°</span><span><small>Exact</small>98.51°</span></div></div>
+    <div class="check"><p>Hydrogen’s red light</p><div class="duo"><span><small>This site</small>656.29 nm</span><span><small>Measured</small>656.28 nm</span></div></div>
+    <div class="check"><p>The textbook secret lock: lock up 65</p><div class="duo"><span><small>This site</small>2790</span><span><small>Known</small>2790</span></div></div>
+    <div class="check"><p>Repeating patterns that close up</p><div class="duo"><span><small>This site</small>17</span><span><small>Proved, 1891</small>17</span></div></div>
+    <div class="check"><p>Roots that come home, up to 4 deep</p><div class="duo"><span><small>This site</small>340 of 340</span><span><small>The proof</small>all of them</span></div></div>
+  </div>
+  <p class="big">Checked means the maths is right. Nobody has checked how well it teaches.</p>
+</section>
+
+<section>
+  <h2>Real data inside</h2>
+  <div class="data">{{data}}</div>
+</section>
+
+<section class="deals">
+  <h2>What we chose, and what it cost</h2>
+  <div class="deal" style="--at:24%"><span>One line per step</span><span>Less to read when you want more</span></div>
+  <div class="deal" style="--at:16%"><span>No locks, no scores</span><span>Nothing pulls you back</span></div>
+  <div class="deal" style="--at:30%"><span>Flat drawing, light to run</span><span>No real 3D</span></div>
+  <div class="deal" style="--at:38%"><span>Smooth when a phone struggles</span><span>Softer picture</span></div>
+  <div class="deal" style="--at:20%"><span>A lock that shuts at once</span><span>Too small for real secrets</span></div>
+  <div class="deal" style="--at:34%"><span>Simple worlds you can hold</span><span>Real hares fear more than lynx</span></div>
+</section>
+
+<section id="sources">
+  <h2>Where it comes from</h2>
+  <details><summary>What shaped it</summary><p>These studied other lessons, not this one.</p><ul class="src">{{research}}</ul></details>
+  <details><summary>The story at each stop</summary><ul class="src">{{facts}}</ul></details>
+  <details><summary>Tools and licences</summary><ul class="src"><li><a href="https://github.com/amogh-code/slide-stretch-turn">All the code, open under MIT</a></li><li>Tests play all 105 steps in Chrome at laptop and phone size</li><li>Typeface: Routed Gothic by Darren Embry, Open Font License</li><li>Formulas are typeset once with KaTeX, when the site is built</li></ul></details>
+  <a class="start" href="play.html">Start with 2&nbsp;+&nbsp;3<kbd>Enter</kbd></a>
+</section>
+</main>
+{{thumb}}
+<script src="made.js" defer></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>
